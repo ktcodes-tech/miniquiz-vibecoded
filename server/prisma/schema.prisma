@@ -1,0 +1,54 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Question {
+  id           String  @id @default(cuid())
+  prompt       String
+  options      String
+  correctIndex Int
+  category     String
+  difficulty   String
+  Answered     Answered[]
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  startedAt   DateTime  @default(now())
+  durationSec Int
+  Answered    Answered[]
+  Score       Score?
+}
+
+model Answered {
+  id         String  @id @default(cuid())
+  sessionId  String
+  questionId String
+  correct    Boolean
+
+  session Session @relation(fields: [sessionId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@unique([sessionId, questionId])
+}
+
+model Score {
+  sessionId     String @id
+  totalAnswered Int
+  correctCount  Int
+  currentScore  Int
+
+  session Session @relation(fields: [sessionId], references: [id])
+}
+
+model Leaderboard {
+  id        String   @id @default(cuid())
+  name      String
+  score     Int
+  createdAt DateTime @default(now())
+}

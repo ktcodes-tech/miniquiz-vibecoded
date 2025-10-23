@@ -1,0 +1,20 @@
+{
+  "name": "miniquiz",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix server i && npm --prefix web i",
+    "dev": "concurrently -k \"npm:dev:be\" \"npm:dev:fe\"",
+    "dev:be": "npm --prefix server run dev",
+    "dev:fe": "npm --prefix web run dev",
+    "build": "npm --prefix web run build && npm --prefix server run build",
+    "start": "node server/dist/index.js",
+    "prisma:generate": "npm --prefix server run prisma:generate",
+    "prisma:migrate": "npm --prefix server run prisma:migrate",
+    "prisma:seed": "npm --prefix server run prisma:seed",
+    "test": "concurrently -k \"npm --prefix server test\" \"npm --prefix web test\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
