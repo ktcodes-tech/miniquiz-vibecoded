@@ -12,7 +12,7 @@ MiniQuiz is a small full-stack trivia game with a TypeScript Express backend, a 
 
 ## Project Layout
 ```
-miniquiz/
+miniquiz-vibecoded/
   package.json            # root scripts (install, dev, build, test)
   .env.example            # environment variables
   server/                 # Express API + Prisma ORM
@@ -22,7 +22,7 @@ miniquiz/
 ## Getting Started
 1. **Environment**
    ```bash
-   cd miniquiz
+   cp .env.example server/.env
    cp .env.example .env
    ```
    Adjust `DATABASE_URL` or `PORT` if needed.

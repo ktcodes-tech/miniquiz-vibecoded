@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { parseOptions } from '../domain/questions';
-import { validateRequest } from '../middleware/validate';
-import type { ValidateAnswerResponse } from '../types/api';
+import { prisma } from '../db.js';
+import { parseOptions } from '../domain/questions.js';
+import { validateRequest } from '../middleware/validate.js';
+import type { ValidateAnswerResponse } from '../types/api.js';
 
 const router = Router();
 

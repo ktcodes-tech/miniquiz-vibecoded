@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { applyScoreSnapshot, type ScoreSnapshot } from '../domain/scoring';
-import { validateRequest } from '../middleware/validate';
-import type { ScoreState } from '../types/api';
+import { prisma } from '../db.js';
+import { applyScoreSnapshot, type ScoreSnapshot } from '../domain/scoring.js';
+import { validateRequest } from '../middleware/validate.js';
+import type { ScoreState } from '../types/api.js';
 
 const router = Router();
 

@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { takeRandom, toPublicQuestion } from '../domain/questions';
-import { validateRequest } from '../middleware/validate';
+import { prisma } from '../db.js';
+import { takeRandom, toPublicQuestion } from '../domain/questions.js';
+import { validateRequest } from '../middleware/validate.js';
 
 const router = Router();
 
@@ -16,7 +16,7 @@ router.get(
   validateRequest({ query: randomQuerySchema }),
   async (req, res, next) => {
     try {
-      const { count, category } = req.query as z.infer<typeof randomQuerySchema>;
+      const { count, category } = randomQuerySchema.parse(req.query);
 
       const where = category ? { category } : undefined;
       let questions = await prisma.question.findMany({ where });

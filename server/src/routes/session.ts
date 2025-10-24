@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { validateRequest } from '../middleware/validate';
-import type { SessionStartResponse, SessionState } from '../types/api';
+import { prisma } from '../db.js';
+import { validateRequest } from '../middleware/validate.js';
+import type { SessionStartResponse, SessionState } from '../types/api.js';
 
 const router = Router();
 

@@ -13,9 +13,9 @@ beforeAll(async () => {
   process.env.PORT = '0';
   process.env.NODE_ENV = 'test';
 
-  const dbModule = await import('../db');
+  const dbModule = await import('../db.js');
   prisma = dbModule.prisma;
-  const appModule = await import('../index');
+  const appModule = await import('../index.js');
   app = appModule.default;
 
   await prisma.$executeRawUnsafe('PRAGMA foreign_keys = ON');

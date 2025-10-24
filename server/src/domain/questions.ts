@@ -1,5 +1,5 @@
 import type { Question } from '@prisma/client';
-import type { QuestionPublic } from '../types/api';
+import type { QuestionPublic } from '../types/api.js';
 
 export function parseOptions(options: string): string[] {
   try {
